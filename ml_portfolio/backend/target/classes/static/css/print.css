@@ -1,0 +1,321 @@
+/**
+ * M&L SEGURIDAD & TELECOMUNICACIONES
+ * ESTILOS DE IMPRESIÓN Y PDF FIDEDIGNO (print.css)
+ * RF-41 (Cotizaciones), RF-54 (Cuentas de Cobro), RF-61 (Reportes Técnicos)
+ * RNF-30: Fidelidad a las plantillas colombianas y régimen tributario Código 49 RUT
+ */
+
+/* Estilos de la Hoja de Documento en Pantalla */
+.formal-doc-sheet {
+    background: #ffffff !important;
+    color: #111827 !important;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Encabezado Formal del Documento */
+.doc-header-table {
+    width: 100%;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #0066ff;
+    padding-bottom: 1.25rem;
+}
+
+.doc-logo-img {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+.doc-company-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0d1b2a;
+    text-transform: uppercase;
+}
+
+.doc-company-details {
+    font-size: 11px;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.doc-badge-number {
+    text-align: right;
+}
+
+.doc-type-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0066ff;
+    letter-spacing: 1px;
+    display: block;
+}
+
+.doc-consecutive {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.doc-meta-date {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 3px;
+}
+
+/* Bloque Cliente y Datos Comerciales */
+.doc-client-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1rem;
+}
+
+.doc-client-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 0.35rem;
+}
+
+.doc-client-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.doc-field-entry {
+    font-size: 12px;
+    color: #374151;
+    margin-bottom: 2px;
+}
+
+/* Tabla Formal de Ítems / Conceptos */
+.doc-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.75rem;
+}
+
+.doc-items-table th {
+    background-color: #f3f4f6;
+    color: #374151;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    border-top: 1px solid #d1d5db;
+    border-bottom: 2px solid #9ca3af;
+    text-align: left;
+}
+
+.doc-items-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 12px;
+    color: #1f2937;
+}
+
+.doc-items-table tr:last-child td {
+    border-bottom: 1px solid #9ca3af;
+}
+
+.text-right { text-align: right !important; }
+.text-center { text-align: center !important; }
+
+/* Totales y Liquidación COP */
+.doc-totals-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.doc-terms-block {
+    background: #fdfdfd;
+    border-left: 3px solid #0066ff;
+    padding: 0.75rem 1rem;
+    font-size: 11px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.doc-terms-title {
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.doc-totals-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.doc-totals-table td {
+    padding: 5px 8px;
+}
+
+.doc-totals-table .total-final-row td {
+    border-top: 2px solid #111827;
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+    padding-top: 8px;
+}
+
+/* Bloque de Información Bancaria para Cuentas de Cobro (RF-48) */
+.doc-payment-accounts-box {
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    font-size: 11px;
+}
+
+.doc-payment-accounts-box strong {
+    color: #1e40af;
+    display: block;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+/* Firmas Formales (RF-54, RF-59) */
+.doc-signatures-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+}
+
+.doc-signature-line {
+    border-top: 1px solid #4b5563;
+    padding-top: 0.5rem;
+    text-align: center;
+}
+
+.doc-sig-img {
+    height: 45px;
+    display: block;
+    margin: 0 auto 5px auto;
+}
+
+.doc-sig-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.doc-sig-role {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* Reporte Técnico: QR & Evidencias (RF-58) */
+.doc-qr-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 0.85rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+.doc-qr-wrap svg, .doc-qr-wrap img {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.doc-qr-info {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+/* Pie de Página Formal y Leyenda Tributaria (RNF-15) */
+.doc-legal-footer {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: 10px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   REGLAS EXCLUSIVAS DE IMPRESIÓN (@media print)
+   ========================================================================== */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #modal-document-viewer,
+    #modal-document-viewer * {
+        visibility: visible !important;
+    }
+
+    #modal-document-viewer {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .print-preview-toolbar,
+    .modal-close-btn {
+        display: none !important;
+    }
+
+    .print-preview-modal-card {
+        box-shadow: none !important;
+        background: transparent !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .print-document-canvas {
+        background: transparent !important;
+        padding: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .formal-doc-sheet {
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    @page {
+        margin: 1.5cm;
+        size: letter;
+    }
+}

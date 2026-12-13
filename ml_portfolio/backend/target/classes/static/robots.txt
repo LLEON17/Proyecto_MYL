@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myl-seguridad-telecomunicaciones.netlify.app/sitemap.xml

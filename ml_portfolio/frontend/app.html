@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&L · Plataforma de Gestión Interna (SENA ADSO)</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/print.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Alternar menú">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            <a href="index.html" class="app-brand">
+                <img src="img/logo.png" alt="M&L Logo" class="app-brand-logo">
+                <div class="brand-text">
+                    <span class="brand-name">M&L OPERACIONES</span>
+                    <span class="brand-tag">Gestión & Control Operativo</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Global Search Bar (RF-82) -->
+        <div class="header-center">
+            <div class="global-search-bar" id="global-search-trigger">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <span class="search-placeholder">Búsqueda rápida en el sistema (Clientes, Cotizaciones, Cobros)...</span>
+                <kbd class="search-kbd">Ctrl K</kbd>
+            </div>
+        </div>
+
+        <!-- Header Actions & User Profile -->
+        <div class="header-right">
+            <!-- Estado de conexión con MySQL / Spring Boot -->
+            <span class="db-sync-pill offline" id="db-sync-badge" title="Estado de sincronización con MySQL">Conectando BD...</span>
+
+            <!-- Alertas / Notificaciones del Dashboard (RF-74) -->
+            <button type="button" class="header-icon-btn" id="btn-notifications" title="Vencimientos y Alertas">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                <span class="notification-badge" id="alerts-count-badge">3</span>
+            </button>
+
+            <!-- Selector de Rol Rápido para Demostración SENA -->
+            <div class="role-switcher-container">
+                <span class="role-switch-label">Simular Rol:</span>
+                <select id="role-quick-switch" class="role-select">
+                    <option value="admin">Luisa León (Admin Total)</option>
+                    <option value="tecnico">Carlos Ortiz (Técnico)</option>
+                </select>
+            </div>
+
+            <!-- Usuario Activo -->
+            <div class="user-profile-menu">
+                <div class="user-avatar" id="current-user-avatar">LL</div>
+                <div class="user-meta">
+                    <span class="user-name" id="current-user-name">Luisa F. León</span>
+                    <span class="user-role-badge" id="current-user-role">ADMINISTRADOR</span>
+                </div>
+                <button type="button" class="logout-btn" id="btn-logout" title="Cerrar Sesión (RF-79)">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation (RF-77) -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <nav class="sidebar-nav">
+                <!-- Módulos del Administrador -->
+                <div class="nav-section-title">PRINCIPAL</div>
+                <ul class="nav-list">
+                    <li class="nav-item admin-only">
+                        <a href="#dashboard" class="sidebar-link active" data-view="view-dashboard">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#solicitudes" class="sidebar-link" data-view="view-solicitudes">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <span>Solicitudes Web</span>
+                            <span class="menu-badge" id="badge-solicitudes-nuevas">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#clientes" class="sidebar-link" data-view="view-clientes">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            <span>Clientes & Sedes</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title admin-only">COMERCIAL & FINANZAS</div>
+                <ul class="nav-list">
+                    <li class="nav-item admin-only">
+                        <a href="#items" class="sidebar-link" data-view="view-items">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l5.59-5.59L19 10l-7 7z"/></svg>
+                            <span>Ítems & Precios Ref.</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#cotizaciones" class="sidebar-link" data-view="view-cotizaciones">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                            <span>Cotizaciones</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#cobros" class="sidebar-link" data-view="view-cobros">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                            <span>Cuentas de Cobro</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title">OPERACIÓN TÉCNICA</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#ordenes" class="sidebar-link" data-view="view-ordenes">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                            <span>Órdenes & Calendario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#reportes" class="sidebar-link" data-view="view-reportes">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Reportes Técnicos Digitales</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#garantias" class="sidebar-link" data-view="view-garantias">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                            <span>Contratos & Garantías</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title admin-only">SISTEMA</div>
+                <ul class="nav-list">
+                    <li class="nav-item admin-only">
+                        <a href="#config" class="sidebar-link" data-view="view-config">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                            <span>Configuración & Datos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#auditoria" class="sidebar-link" data-view="view-auditoria">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                            <span>Auditoría (RF-81)</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-footer">
+                    <a href="index.html" class="portal-back-link">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                        <span>Volver al Portal Público</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="app-main">
+            <!-- ========================================================
+                 MÓDULO 1: DASHBOARD EJECUTIVO (RF-70 a RF-75)
+                 ======================================================== -->
+            <section id="view-dashboard" class="app-view active">
+                <div class="view-header">
+                    <div>
+                        <h2>Dashboard Operativo & Financiero</h2>
+                        <p class="view-subtitle">Resumen en tiempo real de la operación de M&L.</p>
+                    </div>
+                    <!-- RF-75: Filtro por fechas -->
+                    <div class="view-actions">
+                        <div class="date-filter-group">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                            <select id="dashboard-period-filter" class="form-select-sm">
+                                <option value="mes-actual">Mes Actual</option>
+                                <option value="mes-anterior">Mes Anterior</option>
+                                <option value="trimestre">Último Trimestre</option>
+                                <option value="todo">Histórico Completo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Tarjetas KPI Clave (RF-70) -->
+                <div class="kpi-grid">
+                    <div class="kpi-card glass-card clickable" data-goto="view-solicitudes">
+                        <div class="kpi-icon-wrap icon-cyan">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Solicitudes Nuevas</span>
+                            <span class="kpi-value" id="kpi-solicitudes">0</span>
+                            <span class="kpi-subtext">Por atender en bandeja</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-card clickable" data-goto="view-cotizaciones">
+                        <div class="kpi-icon-wrap icon-blue">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Cotizaciones Abiertas</span>
+                            <span class="kpi-value" id="kpi-cotizaciones-activas">0</span>
+                            <span class="kpi-subtext" id="kpi-cotizaciones-monto">$ 0</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-card clickable" data-goto="view-cobros">
+                        <div class="kpi-icon-wrap icon-amber">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Saldo por Cobrar</span>
+                            <span class="kpi-value" id="kpi-saldo-cobrar">$ 0</span>
+                            <span class="kpi-subtext" id="kpi-cuentas-pendientes-count">0 cuentas pendientes</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-card clickable" data-goto="view-cobros">
+                        <div class="kpi-icon-wrap icon-green">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Ingresos Recaudados</span>
+                            <span class="kpi-value" id="kpi-ingresos-mes">$ 0</span>
+                            <span class="kpi-subtext">Total abonos confirmados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos y Desgloses (RF-71, RF-72, RF-73) -->
+                <div class="dashboard-analytics-grid mt-4">
+                    <!-- RF-71: Cotizaciones por Estado -->
+                    <div class="analytics-card glass-card">
+                        <div class="card-head">
+                            <h3>Cotizaciones por Estado</h3>
+                            <span class="card-tag">Trabajo en Seguimiento</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="status-bars-container" id="chart-quotes-status">
+                                <!-- Barras generadas dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RF-72: Cuentas por Cobrar y Antigüedad -->
+                    <div class="analytics-card glass-card">
+                        <div class="card-head">
+                            <h3>Antigüedad Cuentas por Cobrar</h3>
+                            <span class="card-tag">Control de Cartera</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="aging-buckets-list" id="aging-buckets-container">
+                                <!-- Rangos 0-15d, 16-30d, >30d -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RF-73: Ingresos por Medio de Pago -->
+                    <div class="analytics-card glass-card">
+                        <div class="card-head">
+                            <h3>Ingresos por Canal de Pago</h3>
+                            <span class="card-tag">Nequi · Bancolombia · Efectivo</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-methods-breakdown" id="payment-methods-container">
+                                <!-- Desglose porcentual y monetario -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RF-74: Bloque Único de Vencimientos y Alertas -->
+                <div class="alerts-summary-section glass-card mt-4">
+                    <div class="card-head">
+                        <div class="head-with-icon">
+                            <svg class="alert-bell-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            <h3>Panel de Alertas & Atención Prioritaria</h3>
+                        </div>
+                        <span class="card-tag alert-tag">Acción Inmediata</span>
+                    </div>
+                    <div class="alerts-columns-grid" id="dashboard-alerts-grid">
+                        <!-- Se puebla dinámicamente: Mantenimientos, Garantías por vencer, Precios desactualizados -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 2: BANDEJA DE SOLICITUDES CRM (RF-17 a RF-20)
+                 ======================================================== -->
+            <section id="view-solicitudes" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Bandeja de Solicitudes Web</h2>
+                        <p class="view-subtitle">Gestiona las consultas recibidas del portal público y conviértelas en clientes o cotizaciones.</p>
+                    </div>
+                </div>
+
+                <!-- Filtros y Búsqueda de Solicitudes (RF-19) -->
+                <div class="data-toolbar glass-card">
+                    <div class="search-input-wrap">
+                        <input type="text" id="search-solicitudes" placeholder="Buscar por nombre, correo o teléfono..." class="form-input">
+                    </div>
+                    <div class="toolbar-filters">
+                        <select id="filter-solicitud-estado" class="form-select">
+                            <option value="todos">Todos los Estados</option>
+                            <option value="Nueva">Nueva</option>
+                            <option value="En contacto">En contacto</option>
+                            <option value="Visita programada">Visita programada</option>
+                            <option value="Cotizada">Cotizada</option>
+                            <option value="Cerrada">Cerrada</option>
+                            <option value="Descartada">Descartada</option>
+                        </select>
+                        <select id="filter-solicitud-servicio" class="form-select">
+                            <option value="todos">Todos los Servicios</option>
+                            <option value="SRV-01">SRV-01 Cómputo</option>
+                            <option value="SRV-02">SRV-02 Cableado</option>
+                            <option value="SRV-03">SRV-03 WiFi</option>
+                            <option value="SRV-04">SRV-04 Seguridad CCTV</option>
+                            <option value="SRV-05">SRV-05 Mantenimiento</option>
+                            <option value="SRV-06">SRV-06 Proyectos</option>
+                            <option value="Páginas Web">Páginas Web</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabla de Solicitudes (RF-19) -->
+                <div class="table-responsive glass-card mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Cliente / Contacto</th>
+                                <th>Teléfono / WhatsApp</th>
+                                <th>Línea de Servicio</th>
+                                <th>Cámara de Interés</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solicitudes-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 3: CLIENTES Y EXPEDIENTES (RF-21 a RF-25)
+                 ======================================================== -->
+            <section id="view-clientes" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Directorio de Clientes & Sedes</h2>
+                        <p class="view-subtitle">Registro de clientes, control de sedes múltiples y expedientes comerciales completos.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-clients-csv">Exportar CSV</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-client">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Nuevo Cliente
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de búsqueda de clientes (RF-22) -->
+                <div class="data-toolbar glass-card">
+                    <div class="search-input-wrap">
+                        <input type="text" id="search-clientes" placeholder="Buscar por Razón Social, NIT/Cédula o Ciudad..." class="form-input">
+                    </div>
+                    <div class="toolbar-filters">
+                        <select id="filter-cliente-tipo" class="form-select">
+                            <option value="todos">Todos los Tipos</option>
+                            <option value="empresa">Empresas</option>
+                            <option value="local">Locales Comerciales</option>
+                            <option value="conjunto">Conjuntos Residenciales</option>
+                            <option value="clinica">Clínicas / Consultorios</option>
+                            <option value="hogar">Hogares</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabla de Clientes (RF-22) -->
+                <div class="table-responsive glass-card mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente / Razón Social</th>
+                                <th>NIT / Cédula</th>
+                                <th>Tipo</th>
+                                <th>Ciudad</th>
+                                <th>Teléfono</th>
+                                <th>Sedes</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientes-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 4: ÍTEMS, PRECIOS, PROVEEDORES, CATEGORÍAS & CÁMARAS (RF-12, RF-13, RF-26 a RF-32)
+                 ======================================================== -->
+            <section id="view-items" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Catálogo, Precios, Proveedores & Categorías</h2>
+                        <p class="view-subtitle">Administra ítems cotizables, precios de referencia, proveedores, categorías y cámaras publicadas en la web.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-new-proveedor">
+                            + Nuevo Proveedor
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-new-categoria">
+                            + Nueva Categoría
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-new-camara">
+                            + Nueva Cámara Web
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-item">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Nuevo Ítem Cotizable
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navegación por Pestañas del Módulo 4 -->
+                <div class="tabs-control mb-3" id="items-module-tabs">
+                    <button type="button" class="tab-btn active" data-items-tab="tab-items-precios">Ítems & Precios de Referencia</button>
+                    <button type="button" class="tab-btn" data-items-tab="tab-items-proveedores">Proveedores</button>
+                    <button type="button" class="tab-btn" data-items-tab="tab-items-categorias">Categorías</button>
+                    <button type="button" class="tab-btn" data-items-tab="tab-items-camaras">Cámaras / Productos Web Pública</button>
+                </div>
+
+                <!-- Tab 1: Ítems & Precios de Referencia -->
+                <div class="items-tab-panel active" id="tab-items-precios">
+                    <div class="data-toolbar glass-card">
+                        <div class="search-input-wrap">
+                            <input type="text" id="search-items" placeholder="Buscar por código, descripción o categoría..." class="form-input">
+                        </div>
+                        <div class="toolbar-filters">
+                            <select id="filter-item-categoria" class="form-select">
+                                <option value="todas">Todas las Categorías</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive glass-card mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Ítem / Descripción</th>
+                                    <th>Categoría</th>
+                                    <th>Unidad</th>
+                                    <th>Precios de Referencia por Proveedor</th>
+                                    <th>Mejor Precio</th>
+                                    <th>Estado Consulta</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="items-table-body">
+                                <!-- Filas dinámicas -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Gestión de Proveedores -->
+                <div class="items-tab-panel" id="tab-items-proveedores">
+                    <div class="table-responsive glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>NIT</th>
+                                    <th>Proveedor / Tienda</th>
+                                    <th>Ciudad</th>
+                                    <th>Contacto</th>
+                                    <th>Teléfono / Correo</th>
+                                    <th>Categoría Suministro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="proveedores-table-body">
+                                <!-- Filas dinámicas -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Gestión de Categorías -->
+                <div class="items-tab-panel" id="tab-items-categorias">
+                    <div class="table-responsive glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre de Categoría</th>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categorias-table-body">
+                                <!-- Filas dinámicas -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Administración del Catálogo Público de Cámaras (RF-12) -->
+                <div class="items-tab-panel" id="tab-items-camaras">
+                    <div class="catalog-notice-inline glass-card mb-3">
+                        <strong>Sincronización Automática con Web Pública:</strong> Las cámaras o productos activos aquí aparecen automáticamente en la sección <em>Cámaras</em> de la página web pública respetando el diseño de tarjetas y sin mostrar precios (RF-10).
+                    </div>
+                    <div class="table-responsive glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Modelo / Producto</th>
+                                    <th>Ubicación</th>
+                                    <th>Tecnología</th>
+                                    <th>Resolución</th>
+                                    <th>Visible en Web</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-camaras-table-body">
+                                <!-- Filas dinámicas -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 5: COTIZACIONES (RF-33 a RF-44)
+                 ======================================================== -->
+            <section id="view-cotizaciones" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Gestión de Cotizaciones</h2>
+                        <p class="view-subtitle">Generación con formato ML-AAAA-NNN, control de vigencia, cálculo en $ COP e impresión en PDF.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-quotes-csv">Exportar CSV</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-quote">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Nueva Cotización
+                        </button>
+                    </div>
+                </div>
+
+                <div class="data-toolbar glass-card">
+                    <div class="search-input-wrap">
+                        <input type="text" id="search-cotizaciones" placeholder="Buscar por número (ej. ML-AAAA-025) o cliente..." class="form-input">
+                    </div>
+                    <div class="toolbar-filters">
+                        <select id="filter-quote-estado" class="form-select">
+                            <option value="todos">Todos los Estados</option>
+                            <option value="Borrador">Borrador</option>
+                            <option value="Enviada">Enviada</option>
+                            <option value="Aprobada">Aprobada</option>
+                            <option value="Rechazada">Rechazada</option>
+                            <option value="Vencida">Vencida</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive glass-card mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Consecutivo</th>
+                                <th>Cliente</th>
+                                <th>Sede</th>
+                                <th>Emisión</th>
+                                <th>Vencimiento</th>
+                                <th>Total Neto ($ COP)</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cotizaciones-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 6: CUENTAS DE COBRO Y PAGOS (RF-45 a RF-56)
+                 ======================================================== -->
+            <section id="view-cobros" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Cuentas de Cobro & Recaudos</h2>
+                        <p class="view-subtitle">Control consecutivo CC-AAAA-NNN, registro de abonos parciales, cuentas vencidas y PDF formal.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-cobros-csv">Exportar CSV</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-bill">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Nueva Cuenta de Cobro
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alerta de Cuentas Pendientes por Antigüedad (RF-55) -->
+                <div class="aging-summary-banner glass-card" id="aging-alerts-banner">
+                    <!-- Se inyecta resumen de cuentas atrasadas -->
+                </div>
+
+                <div class="data-toolbar glass-card mt-3">
+                    <div class="search-input-wrap">
+                        <input type="text" id="search-cobros" placeholder="Buscar por CC-AAAA-NNN o cliente..." class="form-input">
+                    </div>
+                    <div class="toolbar-filters">
+                        <select id="filter-cobro-estado" class="form-select">
+                            <option value="todos">Todos los Estados</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Pagada parcialmente">Pagada parcialmente</option>
+                            <option value="Pagada">Pagada</option>
+                            <option value="Anulada">Anulada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive glass-card mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Consecutivo</th>
+                                <th>Origen</th>
+                                <th>Cliente</th>
+                                <th>Fecha Emisión</th>
+                                <th>Total Facturado</th>
+                                <th>Saldo Pendiente</th>
+                                <th>Días Pendiente</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cobros-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 7: ÓRDENES Y CALENDARIO (RF-63 a RF-65)
+                 ======================================================== -->
+            <section id="view-ordenes" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Órdenes de Servicio & Calendario</h2>
+                        <p class="view-subtitle">Programación de visitas técnicas, asignación y seguimiento de actividades en sitio.</p>
+                    </div>
+                    <div class="view-actions admin-only">
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-order">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Nueva Orden de Servicio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calendario Visual de Visitas (RF-65) -->
+                <div class="calendar-card glass-card">
+                    <div class="calendar-header">
+                        <div>
+                            <h3>Calendario de Visitas Técnicas</h3>
+                            <span class="text-muted-sm" id="calendar-week-range-label">Semana en curso</span>
+                        </div>
+                        <div class="calendar-actions-bar">
+                            <div class="calendar-nav-btns">
+                                <button type="button" class="btn btn-secondary btn-xs" id="btn-cal-prev-week">&larr; Anterior</button>
+                                <button type="button" class="btn btn-secondary btn-xs" id="btn-cal-today">Hoy</button>
+                                <button type="button" class="btn btn-secondary btn-xs" id="btn-cal-next-week">Siguiente &rarr;</button>
+                            </div>
+                            <div class="calendar-legend">
+                                <span class="legend-item"><span class="legend-dot dot-cyan"></span> Programada</span>
+                                <span class="legend-item"><span class="legend-dot dot-amber"></span> En Ejecución</span>
+                                <span class="legend-item"><span class="legend-dot dot-green"></span> Hecha</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-xs admin-only" id="btn-open-new-visit">
+                                + Agendar Visita
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calendar-week-grid" id="calendar-week-container">
+                        <!-- Días y visitas de la semana -->
+                    </div>
+                </div>
+
+                <!-- Tabla de Órdenes (RF-63, RF-64) -->
+                <div class="table-responsive glass-card mt-4">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Orden</th>
+                                <th>Cliente</th>
+                                <th>Sede</th>
+                                <th>Línea</th>
+                                <th>Técnico</th>
+                                <th>Fecha Programada</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordenes-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 8: REPORTES TÉCNICOS DIGITALES (RF-57 a RF-62)
+                 ======================================================== -->
+            <section id="view-reportes" class="app-view">
+                <div class="view-header">
+                    <div>
+                        <h2>Reportes Técnicos Digitales</h2>
+                        <p class="view-subtitle">Generación de actas técnicas con diagnóstico, fotos de evidencia, código QR para video y firma del técnico.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-report">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Crear Reporte Técnico
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive glass-card mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Consecutivo</th>
+                                <th>Orden Origen</th>
+                                <th>Cliente</th>
+                                <th>Fecha Servicio</th>
+                                <th>Técnico Responsable</th>
+                                <th>Tipo Servicio</th>
+                                <th>Evidencias</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportes-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 9: CONTRATOS & GARANTÍAS (RF-66 a RF-69)
+                 ======================================================== -->
+            <section id="view-garantias" class="app-view admin-only">
+                <div class="view-header">
+                    <div>
+                        <h2>Contratos de Mantenimiento & Garantías</h2>
+                        <p class="view-subtitle">Control de periodicidad mensual/trimestral, inventario de seriales instalados y alertas de vencimiento.</p>
+                    </div>
+                </div>
+
+                <div class="tabs-control">
+                    <button type="button" class="tab-btn active" data-tab-target="tab-contratos">Contratos de Mantenimiento (RF-66)</button>
+                    <button type="button" class="tab-btn" data-tab-target="tab-equipos-garantias">Equipos Instalados & Garantías (RF-68)</button>
+                </div>
+
+                <!-- Pestaña 1: Contratos -->
+                <div class="tab-content-panel active" id="tab-contratos">
+                    <div class="table-responsive glass-card mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Sede</th>
+                                    <th>Periodicidad</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Última Visita</th>
+                                    <th>Próxima Visita (Calculada)</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contratos-table-body">
+                                <!-- Filas dinámicas -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pestaña 2: Equipos & Garantías -->
+                <div class="tab-content-panel" id="tab-equipos-garantias">
+                    <div class="tab-action-bar mt-3 mb-2">
+                        <p class="text-muted-sm" style="margin:0;">Registra seriales instalados y vincula el proveedor responsable ante cualquier reclamo de garantía.</p>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-equipo">
+                            + Registrar Equipo / Garantía
+                        </button>
+                    </div>
+                    <div class="table-responsive glass-card mt-2">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Modelo del Equipo</th>
+                                    <th>Número de Serie</th>
+                                    <th>Cliente / Sede</th>
+                                    <th>Proveedor (Garantía)</th>
+                                    <th>Fecha Instalación</th>
+                                    <th>Vigencia</th>
+                                    <th>Vence</th>
+                                    <th>Estado Alerta</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipos-table-body">
+                                <!-- Filas dinámicas -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 10: CONFIGURACIÓN & DATOS (RF-80)
+                 ======================================================== -->
+            <section id="view-config" class="app-view admin-only">
+                <div class="view-header">
+                    <div>
+                        <h2>Configuración del Sistema & Empresa (RF-80)</h2>
+                        <p class="view-subtitle">Edita datos fiscales, consecutivos, cuentas de pago y gestiona respaldos sin tocar código fuente.</p>
+                    </div>
+                </div>
+
+                <div class="config-grid">
+                    <div class="config-card glass-card">
+                        <h3>Datos Fiscales & Prestador</h3>
+                        <form id="form-config-empresa" class="mt-3">
+                            <div class="form-group">
+                                <label>Nombre Comercial</label>
+                                <input type="text" id="cfg-nombre" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre del Prestador / Titular</label>
+                                <input type="text" id="cfg-prestador" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Documento / C.C. o NIT</label>
+                                <input type="text" id="cfg-documento" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Régimen Tributario (Leyenda Obligatoria)</label>
+                                <input type="text" id="cfg-regimen" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Dirección y Ciudad</label>
+                                <input type="text" id="cfg-direccion" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono / WhatsApp</label>
+                                <input type="text" id="cfg-telefono" class="form-input">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm mt-3">Guardar Configuración</button>
+                        </form>
+                    </div>
+
+                    <div class="config-card glass-card">
+                        <h3>Cuentas Bancarias & Pagos (RF-48)</h3>
+                        <div class="bank-accounts-list" id="config-bank-accounts">
+                            <!-- Cuentas bancarias configurables -->
+                        </div>
+
+                        <h3 class="mt-4">Gestión de la Base de Datos</h3>
+                        <p class="text-muted-sm">Restablece la base de datos a sus valores iniciales completos para nuevas demostraciones.</p>
+                        <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-reset-db">
+                            Restablecer Datos Semilla (SENA ADSO)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MÓDULO 11: AUDITORÍA (RF-81)
+                 ======================================================== -->
+            <section id="view-auditoria" class="app-view admin-only">
+                <div class="view-header">
+                    <div>
+                        <h2>Registro de Actividad & Auditoría (RF-81)</h2>
+                        <p class="view-subtitle">Trazabilidad de acciones importantes: creación, modificación, pagos y accesos.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive glass-card mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>Usuario Responsable</th>
+                                <th>Acción Realizada</th>
+                                <th>Detalle del Registro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditoria-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================================
+         MODALES Y VENTANAS EMERGENTES TRANSVERSALES
+         ======================================================== -->
+
+    <!-- Modal: Nuevo / Editar Cliente (RF-21 a RF-24) -->
+    <div class="modal-backdrop" id="modal-cliente" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-cliente">&times;</button>
+            <h3 id="modal-cliente-title">Registrar Nuevo Cliente</h3>
+            <p class="modal-subhead">Ingresa los datos fiscales y de contacto de la empresa o persona.</p>
+
+            <form id="form-cliente" class="mt-3">
+                <input type="hidden" id="cli-id">
+                <div class="form-group">
+                    <label>Nombre o Razón Social *</label>
+                    <input type="text" id="cli-nombre" class="form-input" required placeholder="Ej: Comercializadora Santander S.A.S.">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>NIT o Cédula * (Control Duplicados RF-23)</label>
+                        <input type="text" id="cli-nit" class="form-input" required placeholder="Ej: 901.234.567-8">
+                        <span class="field-error" id="err-cli-nit"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Cliente *</label>
+                        <select id="cli-tipo" class="form-select" required>
+                            <option value="empresa">Empresa / Corporativo</option>
+                            <option value="local">Local Comercial</option>
+                            <option value="conjunto">Conjunto Residencial</option>
+                            <option value="clinica">Clínica / Consultorio</option>
+                            <option value="bodega">Bodega / Distribución</option>
+                            <option value="institucion">Institución Educativa</option>
+                            <option value="hogar">Hogar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Ciudad *</label>
+                        <input type="text" id="cli-ciudad" class="form-input" required value="Bucaramanga">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono de Contacto *</label>
+                        <input type="tel" id="cli-telefono" class="form-input" required placeholder="Ej: 316 410 4104">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico *</label>
+                    <input type="email" id="cli-correo" class="form-input" required placeholder="Ej: contacto@empresa.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Persona de Contacto Directo</label>
+                    <input type="text" id="cli-contacto" class="form-input" placeholder="Ej: Ing. Pedro Ramírez (Gerente Operaciones)">
+                </div>
+
+                <div class="form-group">
+                    <label>Dirección de la Sede Principal *</label>
+                    <input type="text" id="cli-direccion" class="form-input" required placeholder="Ej: Calle 35 # 18 - 42 Oficina 301">
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-cliente">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-cliente">Guardar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Nuevo Ítem Cotizable (RF-26, RF-27) -->
+    <div class="modal-backdrop" id="modal-nuevo-item" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-item">&times;</button>
+            <h3>Crear Ítem Cotizable</h3>
+            <p class="modal-subhead">Agrega un material, equipo o mano de obra a la lista interna.</p>
+
+            <form id="form-nuevo-item" class="mt-3">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Categoría *</label>
+                        <select id="item-new-categoria" class="form-select" required>
+                            <!-- Se puebla dinámicamente desde DB.get('categorias') -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Código del Ítem *</label>
+                        <input type="text" id="item-new-codigo" class="form-input" required placeholder="Ej: CAB-FIBRA-04">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre / Descripción del Ítem *</label>
+                    <input type="text" id="item-new-nombre" class="form-input" required placeholder="Ej: Bobina de Fibra Óptica Monomodo 4 Hilos">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Unidad de Medida *</label>
+                        <select id="item-new-unidad" class="form-select" required>
+                            <option value="unidad">Unidad</option>
+                            <option value="metro">Metro</option>
+                            <option value="servicio">Servicio (Mano de obra)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Referencia Inicial ($ COP)</label>
+                        <input type="number" id="item-new-precio" class="form-input" required value="50000" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Proveedor de Consulta</label>
+                    <select id="item-new-tienda" class="form-select">
+                        <!-- Se puebla dinámicamente desde DB.get('proveedores') -->
+                    </select>
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-item">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-item">Crear Ítem</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Estético: Actualizar Precio de Referencia (Sin alert/prompt) -->
+    <div class="modal-backdrop" id="modal-actualizar-precio" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-precio">&times;</button>
+            <h3>Actualizar Precio de Referencia</h3>
+            <p class="modal-subhead" id="precio-item-subhead">Ítem seleccionado</p>
+
+            <form id="form-actualizar-precio" class="mt-3">
+                <input type="hidden" id="precio-item-id">
+                <div class="form-group">
+                    <label>Proveedor / Tienda *</label>
+                    <select id="precio-ref-proveedor" class="form-select" required>
+                        <!-- Se puebla dinámicamente desde proveedores -->
+                    </select>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Nuevo Valor ($ COP) *</label>
+                        <input type="number" id="precio-ref-valor" class="form-input" required min="1" placeholder="Ej: 135000">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Consulta *</label>
+                        <input type="date" id="precio-ref-fecha" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Enlace de Referencia (Opcional)</label>
+                    <input type="url" id="precio-ref-url" class="form-input" placeholder="https://...">
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-precio">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Precio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Crear / Editar Proveedor -->
+    <div class="modal-backdrop" id="modal-proveedor" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-proveedor">&times;</button>
+            <h3 id="modal-proveedor-title">Registrar Nuevo Proveedor</h3>
+            <p class="modal-subhead">Este proveedor estará disponible automáticamente para precios de referencia y garantías.</p>
+
+            <form id="form-proveedor" class="mt-3">
+                <input type="hidden" id="prov-id">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>NIT / Identificación</label>
+                        <input type="text" id="prov-nit" class="form-input" placeholder="Ej: 900.512.880-1">
+                    </div>
+                    <div class="form-group">
+                        <label>Razón Social / Tienda *</label>
+                        <input type="text" id="prov-nombre" class="form-input" required placeholder="Ej: Mayorista CCTV Colombia">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Ciudad *</label>
+                        <input type="text" id="prov-ciudad" class="form-input" required value="Bucaramanga">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría de Suministro</label>
+                        <input type="text" id="prov-categoria" class="form-input" placeholder="Ej: Seguridad Electrónica y Redes">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Contacto / Asesor</label>
+                        <input type="text" id="prov-contacto" class="form-input" placeholder="Nombre del asesor">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp</label>
+                        <input type="tel" id="prov-telefono" class="form-input" placeholder="Ej: 310 445 8899">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Correo para Garantías</label>
+                        <input type="email" id="prov-correo" class="form-input" placeholder="garantias@proveedor.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Sitio Web (Opcional)</label>
+                        <input type="url" id="prov-enlace" class="form-input" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-proveedor">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Proveedor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Crear / Editar Categoría -->
+    <div class="modal-backdrop" id="modal-categoria" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-categoria">&times;</button>
+            <h3 id="modal-categoria-title">Crear Nueva Categoría</h3>
+            <p class="modal-subhead">Organiza productos, cámaras, materiales y servicios sin modificar código.</p>
+
+            <form id="form-categoria" class="mt-3">
+                <input type="hidden" id="cat-id">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Código *</label>
+                        <input type="text" id="cat-codigo" class="form-input" required placeholder="Ej: CAT-ACC">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo *</label>
+                        <select id="cat-tipo" class="form-select" required>
+                            <option value="PRODUCTO">Producto / Hardware</option>
+                            <option value="SERVICIO">Servicio / Mano de Obra</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nombre de la Categoría *</label>
+                    <input type="text" id="cat-nombre" class="form-input" required placeholder="Ej: Control de Acceso Biométrico">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="cat-descripcion" rows="2" class="form-textarea" placeholder="Descripción breve de la categoría..."></textarea>
+                </div>
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-categoria">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Crear / Editar Cámara o Producto del Catálogo Público (RF-12) -->
+    <div class="modal-backdrop" id="modal-camara" style="display: none;">
+        <div class="modal-card glass-card form-modal-card-lg">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-camara">&times;</button>
+            <h3 id="modal-camara-title">Publicar / Editar Cámara o Producto Web</h3>
+            <p class="modal-subhead">Los cambios se reflejan automáticamente en las tarjetas del catálogo público sin mostrar precios.</p>
+
+            <form id="form-camara" class="mt-3">
+                <input type="hidden" id="cam-id">
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Modelo / Nombre del Producto *</label>
+                        <input type="text" id="cam-modelo" class="form-input" required placeholder="Ej: Hikvision ColorVu 2MP Exterior">
+                    </div>
+                    <div class="form-group">
+                        <label>Ubicación *</label>
+                        <select id="cam-ubicacion" class="form-select" required>
+                            <option value="interior">Interior</option>
+                            <option value="exterior">Exterior</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tecnología *</label>
+                        <select id="cam-tecnologia" class="form-select" required>
+                            <option value="IP">IP / WiFi</option>
+                            <option value="análoga">Análoga</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-3 mt-2">
+                    <div class="form-group">
+                        <label>Resolución *</label>
+                        <input type="text" id="cam-resolucion" class="form-input" required placeholder="Ej: 4MP Super HD (2688 × 1520)">
+                    </div>
+                    <div class="form-group">
+                        <label>Conectividad / WiFi *</label>
+                        <input type="text" id="cam-wifi" class="form-input" required placeholder="Ej: Sí, WiFi 2.4 GHz o UTP PoE">
+                    </div>
+                    <div class="form-group">
+                        <label>Visión Nocturna *</label>
+                        <input type="text" id="cam-vision" class="form-input" required placeholder="Ej: A color hasta 30 metros">
+                    </div>
+                </div>
+
+                <div class="form-row-2 mt-2">
+                    <div class="form-group">
+                        <label>URL o Ruta de la Imagen Principal *</label>
+                        <div class="cam-upload-row">
+                            <input type="text" id="cam-imagen" class="form-input" required placeholder="https://... o sube archivo">
+                            <input type="file" id="cam-imagen-file" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-secondary btn-xs" id="btn-upload-cam-img">Subir Archivo</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado en Web Pública</label>
+                        <select id="cam-activo" class="form-select">
+                            <option value="true">Activa (Visible en la página web)</option>
+                            <option value="false">Oculta / Archivada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label>Espacio Recomendado</label>
+                    <input type="text" id="cam-espacio" class="form-input" placeholder="Ej: Oficinas, bodegas, entradas vehiculares...">
+                </div>
+
+                <div class="form-row-2 mt-2">
+                    <div class="form-group">
+                        <label>Descripción Técnica Comercial *</label>
+                        <textarea id="cam-descripcion" rows="3" class="form-textarea" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Requisitos de Instalación (1 por línea - RF-09)</label>
+                        <textarea id="cam-requisitos" rows="3" class="form-textarea" placeholder="Requiere memoria MicroSD clase 10 (no incluida)&#10;Requiere punto eléctrico 110V"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-camara">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar en Catálogo Web</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Búsqueda Global (Ctrl+K) (RF-82) -->
+    <div class="modal-backdrop" id="modal-global-search" style="display: none;">
+        <div class="modal-card glass-card search-modal-card">
+            <div class="search-modal-header">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" id="global-search-input" placeholder="Escribe para buscar clientes, cotizaciones, cobros, reportes..." autofocus>
+                <button type="button" class="modal-close-btn" id="btn-close-global-search">&times;</button>
+            </div>
+            <div class="search-results-container" id="global-search-results">
+                <div class="search-hint">Escribe al menos 2 caracteres para buscar en todo el sistema.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Expediente Completo del Cliente (RF-25) -->
+    <div class="modal-backdrop" id="modal-expediente-cliente" style="display: none;">
+        <div class="modal-card glass-card expediente-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-expediente">&times;</button>
+            <div class="expediente-header" id="expediente-client-head">
+                <!-- Información general del cliente -->
+            </div>
+            <div class="expediente-balance-bar" id="expediente-balance-bar">
+                <!-- Facturado, Pagado, Saldo pendiente -->
+            </div>
+            <div class="tabs-control mt-3">
+                <button type="button" class="tab-btn active" data-exp-tab="exp-cotizaciones">Cotizaciones</button>
+                <button type="button" class="tab-btn" data-exp-tab="exp-cobros">Cuentas de Cobro & Pagos</button>
+                <button type="button" class="tab-btn" data-exp-tab="exp-reportes">Reportes Técnicos</button>
+                <button type="button" class="tab-btn" data-exp-tab="exp-equipos">Equipos & Garantías</button>
+                <button type="button" class="tab-btn" data-exp-tab="exp-solicitudes">Solicitudes de Origen</button>
+            </div>
+            <div class="expediente-tab-content mt-3" id="expediente-tab-container">
+                <!-- Contenido dinámico según pestaña -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nueva / Editar Cotización (RF-33 a RF-40) -->
+    <div class="modal-backdrop" id="modal-cotizacion" style="display: none;">
+        <div class="modal-card glass-card form-modal-card-lg">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-quote">&times;</button>
+            <h3 id="modal-quote-title">Generador de Cotización Formal</h3>
+            <form id="form-cotizacion" class="mt-3">
+                <input type="hidden" id="quote-id">
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Cliente * (RF-33)</label>
+                        <select id="quote-client-select" class="form-select" required>
+                            <option value="">-- Seleccionar Cliente --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sede Asociada * (RF-24)</label>
+                        <select id="quote-sede-select" class="form-select" required>
+                            <option value="">-- Seleccionar Sede --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Número Consecutivo (RF-34)</label>
+                        <input type="text" id="quote-number-preview" class="form-input readonly-input" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row-3 mt-2">
+                    <div class="form-group">
+                        <label>Fecha de Emisión</label>
+                        <input type="date" id="quote-date-issue" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Validez de la Oferta (Días) (RF-38)</label>
+                        <input type="number" id="quote-validity-days" class="form-input" value="15" min="1" max="90">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="quote-status-select" class="form-select">
+                            <option value="Borrador">Borrador</option>
+                            <option value="Enviada">Enviada</option>
+                            <option value="Aprobada">Aprobada</option>
+                            <option value="Rechazada">Rechazada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabla de Ítems de la Cotización (RF-35, RF-36) -->
+                <div class="quote-items-section mt-4">
+                    <div class="section-subhead">
+                        <h4>Ítems y Conceptos Cotizados</h4>
+                        <div class="subhead-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-item-from-catalog">
+                                + Agregar del Catálogo
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-custom-item">
+                                + Concepto Libre
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mt-2">
+                        <table class="data-table items-editor-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 45%;">Descripción del Ítem o Servicio</th>
+                                    <th style="width: 12%;">Cantidad</th>
+                                    <th style="width: 20%;">Valor Unitario ($ COP)</th>
+                                    <th style="width: 18%;">Total Línea</th>
+                                    <th style="width: 5%;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="quote-items-tbody">
+                                <!-- Líneas de cotización -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Cálculos de Totales (RF-37) -->
+                <div class="quote-totals-grid mt-4">
+                    <div class="quote-terms-box">
+                        <label>Observaciones & Condiciones Comerciales (RF-39)</label>
+                        <textarea id="quote-observations" rows="4" class="form-textarea" placeholder="Condiciones de pago, exclusiones y garantías..."></textarea>
+                    </div>
+                    <div class="quote-calculations-box">
+                        <div class="calc-row">
+                            <span>Subtotal:</span>
+                            <span id="quote-calc-subtotal" class="calc-val">$ 0</span>
+                        </div>
+                        <div class="calc-row discount-row">
+                            <div class="discount-inputs">
+                                <span>Descuento:</span>
+                                <input type="number" id="quote-discount-val" value="0" min="0" class="form-input-xs">
+                                <select id="quote-discount-type" class="form-select-xs">
+                                    <option value="porcentaje">%</option>
+                                    <option value="valor">$</option>
+                                </select>
+                            </div>
+                            <span id="quote-calc-discount" class="calc-val text-amber">-$ 0</span>
+                        </div>
+                        <div class="calc-row total-row">
+                            <strong>TOTAL NETO (COP):</strong>
+                            <strong id="quote-calc-total" class="calc-val text-cyan">$ 0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions mt-4">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-quote">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-quote">Guardar Cotización</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Buscador Rápido de Productos para Cotización (encima del modal cotización) -->
+    <div class="modal-backdrop modal-backdrop-top" id="modal-buscar-producto" style="display: none;">
+        <div class="modal-card glass-card form-modal-card-lg">
+            <button type="button" class="modal-close-btn" id="btn-close-buscar-producto">&times;</button>
+            <h3>Buscador Rápido de Productos & Servicios</h3>
+            <p class="modal-subhead">Busca por código, nombre o categoría y agrégalo con un clic a tu cotización.</p>
+            <div class="search-input-wrap mt-3" style="max-width: 100%;">
+                <input type="text" id="quote-product-search-input" class="form-input" placeholder="Escribe para filtrar (ej: Dahua, Cable UTP, Tapo, Mantenimiento)...">
+            </div>
+            <div class="table-responsive mt-3" style="max-height: 360px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Precio Ref. Sugerido</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quote-product-picker-body">
+                        <!-- Filas dinámicas -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Registrar Pago en Cuenta de Cobro (RF-50 a RF-53) -->
+    <div class="modal-backdrop" id="modal-registro-pago" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-pago">&times;</button>
+            <h3>Registrar Abono a Cuenta de Cobro</h3>
+            <p class="modal-subhead" id="modal-pago-subhead">CC-AAAA-NNN</p>
+
+            <form id="form-registro-pago" class="mt-3">
+                <input type="hidden" id="pago-cuenta-id">
+                <div class="payment-balance-callout">
+                    <span>Saldo Pendiente Actual:</span>
+                    <strong id="pago-saldo-maximo" class="text-amber">$ 0</strong>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label>Valor a Abonar ($ COP) * (RF-52: No puede superar el saldo)</label>
+                    <input type="number" id="pago-valor" class="form-input" required min="1000">
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha de Recepción del Pago *</label>
+                    <input type="date" id="pago-fecha" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Medio de Pago * (RF-51)</label>
+                    <select id="pago-medio" class="form-select" required>
+                        <option value="Transferencia Bancolombia">Transferencia Bancolombia</option>
+                        <option value="Transferencia BBVA">Transferencia BBVA</option>
+                        <option value="Nequi">Nequi</option>
+                        <option value="Daviplata">Daviplata</option>
+                        <option value="Efectivo">Efectivo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Referencia de Transacción o Número de Aprobación</label>
+                    <input type="text" id="pago-referencia" placeholder="Ej: TR-8899234 o Aprobación 4410" class="form-input">
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-pago">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-confirm-pago">Registrar Abono</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Nuevo Reporte Técnico Digital con QR & Firma (RF-57 a RF-62) -->
+    <div class="modal-backdrop" id="modal-reporte-tecnico" style="display: none;">
+        <div class="modal-card glass-card form-modal-card-lg">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-reporte">&times;</button>
+            <h3>Reporte Técnico de Servicio Oficial</h3>
+            <p class="modal-subhead">Acta técnica de entrega con evidencias multimedia y firma digital.</p>
+
+            <form id="form-reporte-tecnico" class="mt-3">
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Orden de Servicio Asociada * (RF-57)</label>
+                        <select id="rep-orden-select" class="form-select" required>
+                            <option value="">-- Seleccionar Orden --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Técnico Responsable * (RF-59)</label>
+                        <input type="text" id="rep-tecnico-name" class="form-input" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Realización</label>
+                        <input type="date" id="rep-fecha" class="form-input" required>
+                    </div>
+                </div>
+
+                <!-- Plantillas de texto base por tipo de servicio (RF-60) -->
+                <div class="preset-templates-bar mt-3">
+                    <span class="preset-label">Cargar Textos Base Rápidos (RF-60):</span>
+                    <button type="button" class="btn-preset" data-preset="cctv">Plantilla CCTV</button>
+                    <button type="button" class="btn-preset" data-preset="redes">Plantilla Redes & Racks</button>
+                    <button type="button" class="btn-preset" data-preset="computo">Plantilla Cómputo</button>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label>Objetivo del Servicio</label>
+                    <input type="text" id="rep-objetivo" class="form-input" required placeholder="Ej: Implementar sistema de videovigilancia de 4 cámaras IP en bodega...">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Diagnóstico Inicial del Sitio</label>
+                        <textarea id="rep-diagnostico" rows="3" class="form-textarea" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Actividades Realizadas</label>
+                        <textarea id="rep-actividades" rows="3" class="form-textarea" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Resultado Obtenido</label>
+                        <textarea id="rep-resultado" rows="3" class="form-textarea" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Recomendaciones Preventivas</label>
+                        <textarea id="rep-recomendaciones" rows="3" class="form-textarea" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Evidencias Multimedia y Generación de Código QR para Video (RF-58) -->
+                <div class="evidence-section glass-card p-3 mt-3">
+                    <h4>Evidencias de Fotos & Video (RF-58)</h4>
+                    <div class="form-group mt-2">
+                        <label>Enlace de Video de Evidencia / Demostración (YouTube / Drive / Vimeo)</label>
+                        <div class="input-with-button">
+                            <input type="url" id="rep-video-url" class="form-input" placeholder="https://youtube.com/watch?v=...">
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-generate-qr">Generar Código QR</button>
+                        </div>
+                    </div>
+                    <div class="qr-preview-container mt-2" id="qr-preview-box" style="display: none;">
+                        <div id="qr-code-canvas"></div>
+                        <span class="qr-caption">El código QR se imprimirá en el reporte PDF para que el cliente lo escanee desde su celular.</span>
+                    </div>
+                </div>
+
+                <!-- Firma Digital del Técnico (RF-59) -->
+                <div class="signature-section glass-card p-3 mt-3">
+                    <h4>Firma Digital del Técnico Responsable (RF-59)</h4>
+                    <p class="text-muted-sm">Dibuja la firma en el panel interactivo o usa la firma precargada de tu perfil.</p>
+                    <div class="signature-canvas-wrap">
+                        <canvas id="signature-pad" width="400" height="120"></canvas>
+                        <div class="signature-actions">
+                            <button type="button" class="btn btn-secondary btn-xs" id="btn-clear-sig">Limpiar Firma</button>
+                            <button type="button" class="btn btn-secondary btn-xs" id="btn-use-profile-sig">Cargar Firma de Perfil</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions mt-4">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-reporte">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-reporte">Generar y Guardar Reporte</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Crear / Editar Cuenta de Cobro (RF-45 a RF-49) -->
+    <div class="modal-backdrop" id="modal-cuenta-cobro" style="display: none;">
+        <div class="modal-card glass-card form-modal-card-lg">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-bill">&times;</button>
+            <h3 id="modal-bill-title">Nueva Cuenta de Cobro</h3>
+            <p class="modal-subhead">Régimen no responsable de IVA (Código 49 RUT). Consecutivo anual CC-AAAA-NNN.</p>
+
+            <form id="form-cuenta-cobro" class="mt-3">
+                <input type="hidden" id="bill-id">
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="bill-client-select" class="form-select" required>
+                            <option value="">-- Seleccionar Cliente --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sede Asociada</label>
+                        <select id="bill-sede-select" class="form-select">
+                            <option value="">Sede Principal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Consecutivo (RF-46)</label>
+                        <input type="text" id="bill-number-preview" class="form-input readonly-input" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row-3 mt-2">
+                    <div class="form-group">
+                        <label>Soporte / Cotización Origen</label>
+                        <input type="text" id="bill-origen-ref" class="form-input" placeholder="Ej: Acordado o ML-AAAA-NNN">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Emisión *</label>
+                        <input type="date" id="bill-fecha-emision" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Total ($ COP) *</label>
+                        <input type="number" id="bill-valor-total" class="form-input" required min="1000" placeholder="Ej: 450000">
+                    </div>
+                </div>
+
+                <div class="form-row-2 mt-2">
+                    <div class="form-group">
+                        <label>Estado de la Cuenta</label>
+                        <select id="bill-estado" class="form-select">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Pagada parcialmente">Pagada parcialmente</option>
+                            <option value="Pagada">Pagada</option>
+                            <option value="Anulada">Anulada</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="bill-anulacion-group" style="display: none;">
+                        <label>Motivo de Anulación (RF-49)</label>
+                        <input type="text" id="bill-motivo-anulacion" class="form-input" placeholder="Motivo de la anulación...">
+                    </div>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label>Concepto General del Servicio Prestado *</label>
+                    <textarea id="bill-concepto" rows="3" class="form-textarea" required placeholder="Describe detalladamente los servicios o equipos cobrados..."></textarea>
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-bill">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-bill">Guardar Cuenta de Cobro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Historial de Pagos de Cuenta de Cobro (RF-52) -->
+    <div class="modal-backdrop" id="modal-historial-pagos" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-historial-pagos">&times;</button>
+            <h3>Historial de Abonos & Recaudos</h3>
+            <p class="modal-subhead" id="historial-pagos-subhead">CC-AAAA-NNN</p>
+            <div id="historial-pagos-body" class="mt-3"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Nueva Orden de Servicio (Punto 1 - RF-63) -->
+    <div class="modal-backdrop" id="modal-nueva-orden" style="display: none;">
+        <div class="modal-card glass-card form-modal-card-lg">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-orden">&times;</button>
+            <h3>Crear Nueva Orden de Servicio</h3>
+            <p class="modal-subhead">Asigna la visita técnica, fecha y sede. Se reflejará automáticamente en el calendario semanal.</p>
+
+            <form id="form-nueva-orden" class="mt-3">
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Consecutivo Orden</label>
+                        <input type="text" id="ord-number-preview" class="form-input readonly-input" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="ord-client-select" class="form-select" required>
+                            <option value="">-- Seleccionar Cliente --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sede *</label>
+                        <select id="ord-sede-select" class="form-select" required>
+                            <option value="">Sede Principal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-3 mt-2">
+                    <div class="form-group">
+                        <label>Línea de Servicio *</label>
+                        <select id="ord-linea-select" class="form-select" required>
+                            <option value="SRV-01 · Mantenimiento de computadores">SRV-01 · Cómputo</option>
+                            <option value="SRV-02 · Redes y cableado estructurado">SRV-02 · Redes y Cableado</option>
+                            <option value="SRV-03 · Conectividad y redes inalámbricas">SRV-03 · WiFi & Conectividad</option>
+                            <option value="SRV-04 · Seguridad electrónica">SRV-04 · Seguridad CCTV / Alarmas</option>
+                            <option value="SRV-05 · Mantenimiento integral de infraestructura">SRV-05 · Mantenimiento Integral</option>
+                            <option value="SRV-06 · Asesoría y proyectos a la medida">SRV-06 · Proyectos a la Medida</option>
+                            <option value="Soluciones Digitales · Páginas Web">Soluciones Digitales · Web</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Modalidad *</label>
+                        <select id="ord-modalidad-select" class="form-select" required>
+                            <option value="Por proyecto">Por proyecto</option>
+                            <option value="Contrato de mantenimiento">Contrato de mantenimiento</option>
+                            <option value="Visita única">Visita única</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Técnico Asignado *</label>
+                        <select id="ord-tecnico-select" class="form-select" required>
+                            <!-- Se puebla desde usuarios -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-3 mt-2">
+                    <div class="form-group">
+                        <label>Fecha Programada *</label>
+                        <input type="date" id="ord-fecha" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora Programada *</label>
+                        <input type="time" id="ord-hora" class="form-input" required value="09:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado Inicial</label>
+                        <select id="ord-estado" class="form-select">
+                            <option value="Programada">Programada</option>
+                            <option value="En ejecución">En ejecución</option>
+                            <option value="Hecha">Hecha</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label>Descripción Técnica del Trabajo a Realizar *</label>
+                    <textarea id="ord-descripcion" rows="3" class="form-textarea" required placeholder="Detalla los trabajos, equipos y requerimientos en sitio..."></textarea>
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-orden">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Orden de Servicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Agendar Visita Técnica en Calendario (Punto 2 - RF-65) -->
+    <div class="modal-backdrop" id="modal-agendar-visita" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-visita">&times;</button>
+            <h3>Agendar Visita en Calendario</h3>
+            <p class="modal-subhead">Programa inspecciones, diagnósticos o visitas técnicas directamente en la agenda semanal.</p>
+
+            <form id="form-agendar-visita" class="mt-3">
+                <div class="form-group">
+                    <label>Título o Motivo de la Visita *</label>
+                    <input type="text" id="vis-titulo" class="form-input" required placeholder="Ej: Diagnóstico Rack & Cámaras Bodega">
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="vis-client-select" class="form-select" required>
+                            <option value="">-- Seleccionar Cliente --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sede</label>
+                        <select id="vis-sede-select" class="form-select">
+                            <option value="">Sede Principal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Técnico Responsable *</label>
+                        <select id="vis-tecnico-select" class="form-select" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Orden de Servicio (Opcional)</label>
+                        <select id="vis-orden-select" class="form-select">
+                            <option value="">-- Sin orden previa / Diagnóstico --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Fecha *</label>
+                        <input type="date" id="vis-fecha" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora Inicio *</label>
+                        <input type="time" id="vis-hora" class="form-input" required value="09:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="vis-estado" class="form-select">
+                            <option value="Programada">Programada</option>
+                            <option value="En ejecución">En ejecución</option>
+                            <option value="Hecha">Hecha</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notas / Materiales Requeridos</label>
+                    <textarea id="vis-notas" rows="2" class="form-textarea" placeholder="Ej: Llevar escalera, rotuladora y probador de red..."></textarea>
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-visita">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Agendar Visita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Registrar Equipo & Garantía con Proveedor (Punto 3 - RF-68) -->
+    <div class="modal-backdrop" id="modal-nuevo-equipo" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-modal-equipo">&times;</button>
+            <h3>Registrar Equipo Instalado & Garantía</h3>
+            <p class="modal-subhead">Vincula el serial instalado al cliente y al proveedor para respaldo de garantías.</p>
+
+            <form id="form-nuevo-equipo" class="mt-3">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="eq-client-select" class="form-select" required>
+                            <option value="">-- Seleccionar Cliente --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sede</label>
+                        <select id="eq-sede-select" class="form-select">
+                            <option value="">Sede Principal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Proveedor Responsable de Garantía *</label>
+                    <select id="eq-proveedor-select" class="form-select" required>
+                        <!-- Poblado dinámicamente desde proveedores -->
+                    </select>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Modelo del Equipo *</label>
+                        <input type="text" id="eq-modelo" class="form-input" required placeholder="Ej: Cámara Tubo IP Dahua 4MP">
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Serie (S/N) *</label>
+                        <input type="text" id="eq-serial" class="form-input" required placeholder="Ej: DH-IP4M-998877">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Fecha de Instalación *</label>
+                        <input type="date" id="eq-fecha-instalacion" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Meses de Garantía *</label>
+                        <input type="number" id="eq-garantia-meses" class="form-input" required value="12" min="1" max="60">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Condiciones de Garantía / Reclamo</label>
+                    <textarea id="eq-condiciones" rows="2" class="form-textarea" placeholder="Cobertura, requisitos de factura y exclusiones..."></textarea>
+                </div>
+
+                <div class="modal-footer-actions mt-3">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-equipo">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Equipo & Garantía</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Detalle de Garantía & Contacto del Proveedor -->
+    <div class="modal-backdrop" id="modal-detalle-garantia" style="display: none;">
+        <div class="modal-card glass-card form-modal-card">
+            <button type="button" class="modal-close-btn" id="btn-close-detalle-garantia">&times;</button>
+            <h3>Respaldo & Condiciones de Garantía</h3>
+            <div id="detalle-garantia-body" class="mt-3"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Visor de Impresión y Generación de PDF Fidedigno (RF-41, RF-54, RF-61) -->
+    <div class="modal-backdrop" id="modal-document-viewer" style="display: none;">
+        <div class="modal-card print-preview-modal-card">
+            <div class="print-preview-toolbar">
+                <div class="doc-title-info">
+                    <span id="preview-doc-type">Documento Oficial</span>
+                    <strong id="preview-doc-number">ML-AAAA-000</strong>
+                </div>
+                <div class="preview-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-close-doc-preview">Cerrar</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-print-active-doc">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                        Imprimir / Guardar en PDF
+                    </button>
+                </div>
+            </div>
+            <div class="print-document-canvas" id="print-document-content">
+                <!-- Se inyecta la plantilla HTML fidedigna exacta -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: DB Engine primero, luego la lógica del sistema -->
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M&L · Seguridad & Telecomunicaciones | Portafolio de Servicios 2026</title>
+    <title>M&L · Seguridad & Telecomunicaciones | Portafolio de Servicios</title>
     <meta name="description" content="Diseño, instalación y mantenimiento de infraestructura tecnológica en redes, cómputo y seguridad electrónica para empresas, locales y hogares. Un solo proveedor, instalado para durar.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/logo.png">
     <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -18,8 +19,7 @@
     <header class="header">
         <div class="container header-container">
             <a href="#" class="logo" id="logo-link">
-                <span class="logo-accent">M&L</span>
-                <span class="logo-sub">Seguridad & Telecomunicaciones</span>
+                <img src="img/logo.png" alt="M&L Seguridad & Telecomunicaciones" class="logo-img">
             </a>
             <button class="mobile-nav-toggle" aria-label="Abrir menú" id="mobile-toggle">
                 <span class="bar"></span>
@@ -31,10 +31,17 @@
                     <li><a href="#inicio" class="nav-link active">Inicio</a></li>
                     <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
                     <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#catalogo" class="nav-link">Cámaras</a></li>
                     <li><a href="#formateo" class="nav-link">Alistamiento</a></li>
                     <li><a href="#sectores" class="nav-link">Sectores</a></li>
                     <li><a href="#cotizador" class="nav-link">Cotizar</a></li>
                     <li><a href="#contacto" class="nav-link btn-contact">Contacto</a></li>
+                    <li>
+                        <button class="portal-nav-btn" id="btn-open-login" title="Ingreso a Gestión y Administración">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <span>Portal Interno</span>
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -46,7 +53,7 @@
             <div class="hero-bg-overlay"></div>
             <div class="container hero-container">
                 <div class="hero-content fade-in-up">
-                    <span class="badge">Portafolio de Servicios · 2026</span>
+                    <span class="badge">Portafolio de Servicios</span>
                     <h1 class="hero-title">Redes, cómputo y seguridad electrónica, <span class="text-gradient">instaladas para durar.</span></h1>
                     <p class="hero-subtitle">M&L diseña, instala y mantiene la infraestructura tecnológica de tu operación: desde el cableado dentro del rack hasta la cámara que vigila la puerta. Un solo proveedor para redes, cómputo y seguridad.</p>
                     
@@ -67,7 +74,11 @@
 
                     <div class="hero-actions">
                         <a href="#servicios" class="btn btn-primary">Ver Servicios</a>
-                        <a href="#cotizador" class="btn btn-secondary">Simular Cotización</a>
+                        <a href="#catalogo" class="btn btn-secondary">
+                            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5zm4 4h-2v-6h2v6zm0-8h-2V7h2v1z"/></svg>
+                            Catálogo de Cámaras
+                        </a>
+                        <a href="#cotizador" class="btn btn-text">Simular Cotización →</a>
                     </div>
                 </div>
                 
@@ -366,6 +377,70 @@
                     <div class="banner-action">
                         <a href="#cotizador" class="btn btn-primary" id="btn-select-web">Me interesa una Web</a>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catálogo Público de Cámaras (RF-06 a RF-13) -->
+        <section id="catalogo" class="catalog-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Seguridad Electrónica (SRV-04)</span>
+                    <h2>Catálogo de Cámaras & Videovigilancia</h2>
+                    <p class="section-description">Equipos de alta durabilidad para empresas, locales y hogares. Revisa sus capacidades y lo que requieren antes de cotizar.</p>
+                </div>
+
+                <!-- Aviso Comercial RF-10: Catálogo sin precios -->
+                <div class="catalog-notice-card glass-card">
+                    <div class="notice-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M11 9h2V7h-2v2zm1 13c-5.52 0-10-4.48-10-10S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm0-18c-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8-3.59-8-8-8zm-1 13h2v-6h-2v6z"/></svg>
+                    </div>
+                    <div class="notice-text">
+                        <strong>Transparencia Comercial M&L:</strong> Este catálogo no publica precios de venta directa. Los costos se comunican formalmente en cotización detallada tras conocer las distancias de cableado, alturas de fijación y accesorios de tu sitio.
+                    </div>
+                </div>
+
+                <!-- Filtros y Búsqueda en Vivo (RF-07) -->
+                <div class="catalog-controls glass-card mt-3">
+                    <div class="search-box-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <input type="text" id="camera-search-input" placeholder="Buscar por modelo, resolución o característica..." aria-label="Buscar cámara">
+                    </div>
+
+                    <div class="filter-groups">
+                        <div class="filter-group">
+                            <span class="filter-label">Ubicación:</span>
+                            <div class="filter-pills" id="location-filters">
+                                <button type="button" class="filter-pill active" data-filter-type="ubicacion" data-filter-value="todas">Todas</button>
+                                <button type="button" class="filter-pill" data-filter-type="ubicacion" data-filter-value="interior">Interior</button>
+                                <button type="button" class="filter-pill" data-filter-type="ubicacion" data-filter-value="exterior">Exterior</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <span class="filter-label">Tecnología:</span>
+                            <div class="filter-pills" id="tech-filters">
+                                <button type="button" class="filter-pill active" data-filter-type="tecnologia" data-filter-value="todas">Todas</button>
+                                <button type="button" class="filter-pill" data-filter-type="tecnologia" data-filter-value="IP">IP / WiFi</button>
+                                <button type="button" class="filter-pill" data-filter-type="tecnologia" data-filter-value="análoga">Análoga</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Tarjetas de Cámaras (RF-06) -->
+                <div class="cameras-catalog-grid mt-4" id="cameras-catalog-grid">
+                    <!-- Contenido renderizado dinámicamente desde db.js -->
+                </div>
+
+                <!-- Estado vacío cuando ningún filtro coincide (RF-07) -->
+                <div class="catalog-empty-state glass-card mt-4" id="catalog-empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    </div>
+                    <h3>No se encontraron cámaras activas</h3>
+                    <p>No hay modelos que coincidan con los criterios seleccionados. Prueba cambiando los filtros o el término de búsqueda.</p>
+                    <button class="btn btn-secondary btn-sm mt-3" id="btn-reset-camera-filters">Restablecer Filtros</button>
                 </div>
             </div>
         </section>
@@ -789,27 +864,92 @@
                         </div>
                     </div>
 
-                    <!-- Contact Form -->
+                    <!-- Contact Form (RF-14, RF-15, RF-16) -->
                     <div class="contact-form-panel glass-card">
-                        <h3>Envíanos un mensaje directo</h3>
-                        <form id="contact-direct-form" onsubmit="event.preventDefault();">
-                            <div class="form-group">
-                                <label for="contact-name">Tu Nombre</label>
-                                <input type="text" id="contact-name" placeholder="Ej: Carlos Gómez" required>
+                        <div class="contact-panel-head">
+                            <h3>Envíanos tu Requerimiento Técnico</h3>
+                            <p class="text-muted-sm">Un técnico especializado evaluará tu caso sin compromiso antes de cotizar.</p>
+                        </div>
+                        <form id="contact-direct-form" novalidate>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="contact-name">Nombre Completo / Razón Social *</label>
+                                    <input type="text" id="contact-name" placeholder="Ej: Diana Morales / Bodega Central" required>
+                                    <span class="field-error" id="err-contact-name"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-phone">Teléfono o WhatsApp *</label>
+                                    <input type="tel" id="contact-phone" placeholder="Ej: 316 410 4104" required>
+                                    <span class="field-error" id="err-contact-phone"></span>
+                                </div>
                             </div>
+
                             <div class="form-group">
-                                <label for="contact-email">Tu Correo Electrónico</label>
-                                <input type="email" id="contact-email" placeholder="Ej: carlos@empresa.com" required>
+                                <label for="contact-email">Correo Electrónico *</label>
+                                <input type="email" id="contact-email" placeholder="Ej: diana@empresa.com" required>
+                                <span class="field-error" id="err-contact-email"></span>
                             </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="contact-service">Línea de Servicio de Interés *</label>
+                                    <select id="contact-service" required>
+                                        <option value="">-- Selecciona un servicio --</option>
+                                        <option value="SRV-01 · Mantenimiento de computadores">SRV-01 · Mantenimiento de computadores</option>
+                                        <option value="SRV-02 · Redes y cableado estructurado">SRV-02 · Redes y cableado estructurado</option>
+                                        <option value="SRV-03 · Conectividad y redes inalámbricas">SRV-03 · Conectividad y WiFi</option>
+                                        <option value="SRV-04 · Seguridad electrónica">SRV-04 · Seguridad electrónica (CCTV / Alarmas)</option>
+                                        <option value="SRV-05 · Mantenimiento integral de infraestructura">SRV-05 · Mantenimiento integral</option>
+                                        <option value="SRV-06 · Asesoría y proyectos a la medida">SRV-06 · Proyectos a la medida</option>
+                                        <option value="Soluciones Digitales: Páginas Web">Soluciones Digitales: Páginas Web</option>
+                                    </select>
+                                    <span class="field-error" id="err-contact-service"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-camera">Cámara de Interés (Opcional)</label>
+                                    <select id="contact-camera">
+                                        <option value="">-- Ninguna / Consulta general --</option>
+                                    </select>
+                                </div>
+                            </div>
+
                             <div class="form-group">
-                                <label for="contact-subject">Asunto</label>
-                                <input type="text" id="contact-subject" placeholder="Ej: Diagnóstico de redes en oficina nueva" required>
+                                <label for="contact-message">Detalle del Requerimiento o Falla *</label>
+                                <textarea id="contact-message" rows="4" placeholder="Describe qué problema presenta tu equipo, cuántos puntos de red necesitas o qué área deseas vigilar..." required></textarea>
+                                <span class="field-error" id="err-contact-message"></span>
                             </div>
-                            <div class="form-group">
-                                <label for="contact-message">Mensaje / Detalle del Requerimiento</label>
-                                <textarea id="contact-message" rows="5" placeholder="Escribe aquí los detalles..." required></textarea>
+
+                            <!-- RF-15: Autorización de tratamiento de datos personales Ley 1581 de 2012 -->
+                            <div class="legal-box glass-card mt-2">
+                                <label class="checkbox-legal-label">
+                                    <input type="checkbox" id="contact-habeas" required>
+                                    <span class="custom-box"></span>
+                                    <span class="legal-text">
+                                        Autorizo a <strong>M&L Seguridad & Telecomunicaciones</strong> el tratamiento de mis datos personales conforme a la <strong>Ley 1581 de 2012</strong> y su Política de Privacidad, con el propósito exclusivo de responder a mi consulta, cotizar y coordinar la atención técnica.
+                                    </span>
+                                </label>
+                                <span class="field-error" id="err-contact-habeas"></span>
                             </div>
-                            <button type="submit" class="btn btn-primary w-full" id="btn-submit-form">Enviar Solicitud</button>
+
+                            <!-- RF-16: Protección contra envíos automáticos (Captcha) -->
+                            <div class="captcha-card glass-card mt-2">
+                                <label class="captcha-label">
+                                    <input type="checkbox" id="contact-captcha">
+                                    <span class="custom-box"></span>
+                                    <span class="captcha-text">No soy un robot (Verificación de seguridad)</span>
+                                </label>
+                                <div class="captcha-shield">
+                                    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#00f2fe" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                                    <span>Protegido M&L</span>
+                                </div>
+                                <span class="field-error" id="err-contact-captcha"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-full mt-3" id="btn-submit-form">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                                <span>Enviar Solicitud Técnica</span>
+                            </button>
                             <div class="form-feedback-message mt-3" id="form-feedback" style="display: none;"></div>
                         </form>
                     </div>
@@ -818,15 +958,70 @@
         </section>
     </main>
 
+    <!-- Modal Detalle de Cámara (RF-08, RF-09, RF-10, RF-11) -->
+    <div class="modal-backdrop" id="camera-detail-modal" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-card glass-card camera-modal-content">
+            <button class="modal-close-btn" id="btn-close-camera-modal" aria-label="Cerrar modal">&times;</button>
+            <div class="camera-detail-layout" id="camera-detail-body">
+                <!-- Se inyecta dinámicamente desde script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Inicio de Sesión al Portal Interno (RF-76 a RF-79) -->
+    <div class="modal-backdrop" id="login-modal" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-card glass-card login-modal-content">
+            <button class="modal-close-btn" id="btn-close-login-modal" aria-label="Cerrar modal">&times;</button>
+            <div class="login-header text-center">
+                <img src="img/logo.png" alt="M&L Logo" class="login-logo-img">
+                <h3>Portal Interno M&L</h3>
+                <p class="login-sub">Acceso administrativo y técnico para gestión operativa.</p>
+            </div>
+
+            <form id="login-form" class="login-form mt-3">
+                <div class="form-group">
+                    <label for="login-email">Correo Electrónico</label>
+                    <input type="email" id="login-email" placeholder="admin@myl.com o tecnico@myl.com" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                
+                <div class="login-error-msg" id="login-error-msg" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary w-full mt-2" id="btn-submit-login">
+                    <span>Iniciar Sesión</span>
+                </button>
+            </form>
+
+            <!-- Acceso rápido por rol (autenticación verificada en servidor MySQL) -->
+            <div class="demo-access-box mt-3">
+                <span class="demo-title">Completar Correo de Rol:</span>
+                <div class="demo-buttons-grid">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-quick-admin">
+                        <strong>Luisa León (Admin)</strong>
+                        <span>Acceso Completo (11 módulos)</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-quick-tech">
+                        <strong>Carlos Ortiz (Técnico)</strong>
+                        <span>Solo Órdenes & Reportes (RF-64)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
-            <p>&copy; 2026 M&L · Seguridad & Telecomunicaciones. Todos los derechos reservados.</p>
+            <p>&copy; <span id="footer-year"></span> M&L · Seguridad & Telecomunicaciones. Todos los derechos reservados.</p>
             <p class="footer-tagline">M&L · REDES · CÓMPUTO · SEGURIDAD ELECTRÓNICA · SOLUCIONES DIGITALES</p>
         </div>
     </footer>
 
-    <!-- Main JavaScript -->
-    <script src="script.js"></script>
+    <!-- Scripts: DB Engine primero, luego lógica del portal -->
+    <script src="js/db.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
